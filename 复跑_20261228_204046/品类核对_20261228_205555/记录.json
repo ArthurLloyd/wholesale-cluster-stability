@@ -1,0 +1,11 @@
+{
+  "source": "ce6f54fbe8f21b4181dcd9f045af0042735611d7387841ac1300dec2314fced4",
+  "members": "656442edef827435af93d36828296c68df2d472246d84a548f5e3c12e274ece6",
+  "script": "28997bf7c86053e43b816e2dca3c972655bd3f44078bbcd0b499eabd6c8a9de2",
+  "data": "647e6a61683ed23f48c7b04e1e2be78835eca8758b32267603fc42a1479dbfb8",
+  "files": {
+    "各群年度支出对照.csv": "f86ea4e1fb88e9c01430be379a1b132322dbe6f912459ef6562eb8fca9c07282",
+    "各群高于同品类中位数的比例.png": "0ed79f0c0451faa9218ae4229a7acc35460c5c29e9053223493a004c696fd4a1"
+  },
+  "purpose": "观察主实验后增加的品类描述。按全体同品类年度支出的中位数作比较，高于为严格大于。"
+}
