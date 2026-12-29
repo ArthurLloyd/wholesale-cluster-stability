@@ -3,3 +3,4 @@
 *.png binary
 *.zip binary
 *.npy binary
+*.vsdx binary
