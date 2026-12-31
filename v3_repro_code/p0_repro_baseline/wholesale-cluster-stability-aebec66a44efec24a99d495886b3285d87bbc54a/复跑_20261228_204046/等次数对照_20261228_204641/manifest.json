@@ -1,0 +1,16 @@
+{
+  "source": "复跑_20261228_204046",
+  "source_run": "ce6f54fbe8f21b4181dcd9f045af0042735611d7387841ac1300dec2314fced4",
+  "source_rows": "a0b48e79e1cfe1ad977a9daff9431fa9689e57159e620359e760a692f140d3b8",
+  "script": "ff6a75ff6ce8db89b0e4be9c0771b949b7cea26c5535700cac6e1f8b96b292ce",
+  "starts": 10,
+  "B": 100,
+  "seed": 2026,
+  "rows_verified": 100,
+  "first_seed_matches": true,
+  "output": {
+    "三组核对.csv": "022b3f9271b49f959bd419a280dbba1e6e2d1d97ce4a20ebcce1b3226fb6bdaa",
+    "各启动WSS.csv": "f16710905af3f548cff85be26070d7ab402af1af6f45f3400123c3356207215b",
+    "配对明细.csv": "4f6f8f8e86fc93dc44e69464eca0e3392445ce822179ce83fee3a59c2545399a"
+  }
+}

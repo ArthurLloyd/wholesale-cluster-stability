@@ -1,0 +1,22 @@
+{
+  "focus": 1,
+  "n": 81,
+  "wss": 1553.339538040625,
+  "B": 100,
+  "starts": 10,
+  "seed": 2026,
+  "python": "3.12.16",
+  "code_sha256": "3919e70186303bb12bfb24cbd32cd5e216da91eea7e8594bf012295f40aa07ef",
+  "files": {
+    "wholesale.zip": "647e6a61683ed23f48c7b04e1e2be78835eca8758b32267603fc42a1479dbfb8",
+    "core.py": "f9f5dbafb75a5a604a03e81dfe476115d5ffb74a41596830ff7cc25b3741de3b",
+    "bootstrap_rows.npy": "7f85488ca00b292bf06b4121c60de0ba944fdf2afa738e575f095bc697a813a6"
+  },
+  "versions": {
+    "numpy": "2.3.2",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.11.2"
+  }
+}

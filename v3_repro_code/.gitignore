@@ -1,0 +1,12 @@
+/.venv312/
+/p0_repro_baseline/*.*
+/p0_repro_baseline/mplcache/
+/p0_multiseed/
+/p0_customer_drift/
+/p1_perturbations/
+/figures/
+/appendix_tables/
+/v3_figures/data/
+/v3_figures/fontcache/
+/v3_figures/fig_*
+/v3_figures/geometry_*.csv

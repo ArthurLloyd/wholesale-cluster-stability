@@ -1,5 +1,34 @@
 # 批发客户聚类结果的稳定性与业务可执行性
 
+## v3 复现入口
+
+[下载完整复现包](./v3_repro_code.zip) · [SHA-256](./v3_repro_code.zip.sha256) · [浏览代码](./v3_repro_code/) · [运行说明](./v3_repro_code/README_v3_repro.md)
+
+v3 在原始三群参考划分上增加了多种子审计、逐客户名单漂移、抽样与观测扰动对照、质心距离差探索，以及 Python 绘制的流程图和统计图。复现包与课程提交包中的同名 ZIP 逐字节一致。仅需运行下列一个入口，它会先核查固定的基线快照，再生成扩展实验及图表。
+
+在 Windows 下用 Python 3.12（实测 3.12.16）、Arial 和微软雅黑。下载并解压上方 ZIP，或克隆仓库，然后从包含 v3_repro_code 文件夹的目录运行：
+
+~~~powershell
+cd v3_repro_code
+python -m venv .venv312
+$py = ".\.venv312\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
+& $py -X utf8 reproduce_v3.py
+~~~
+
+安装依赖后可离线运行。保留 Python 断言，成功时最后输出 `V3 ALL REPRO CHECKS PASS`。脚本会在该目录下生成结果，建议使用新解压的副本。核查包括 13 项扩展输出、2 项几何结果和 12 项图源输入的 SHA-256。
+
+### 如何解读结果
+
+- 每个独立种子分别重抽 100 轮，组内计算 J 的中位数和第 10 百分位数。按两项分别不低于 0.80、0.65 的筛选规则，三群在 10 组中的达标次数为 0、3、0。第 2 群的判断对随机序列敏感。
+- 基线种子 2026 下，第 1 群有 22 轮 J 低于 0.65。新增的 1,703 户次中，1,241 户次来自原第 3 群。客户可在多轮出现。客户频率表中 `gap` 表示入袋频率减袋外频率。
+- [几何分析](./v3_repro_code/v3_figures/geometry.py)中的 `gap` 指次近与最近质心的距离差。它与进入第 1 群频率的秩相关在原群内为 0.848，在原群外为 0.001。仅用于同一数据集上的探索，不代表因果关系或对未来订单的验证。
+- [Python 图源](./v3_repro_code/v3_figures/draw.py)输出 PNG、PDF 和 SVG。图 1 至 5 为正文图，S1 至 S3 为附录图，S4 为补充核对图。
+
+## 历史基线 r8-v2.0
+
+以下为原始版本说明。根目录的 `reproduce.py` 仅复核原始实验，固定快照仍指向 [aebec66a44ef](https://github.com/ArthurLloyd/wholesale-cluster-stability/tree/aebec66a44efec24a99d495886b3285d87bbc54a)。
+
 论文配套版本 [r8-v2.0](https://github.com/ArthurLloyd/wholesale-cluster-stability/tree/r8-v2.0) · [下载代码、数据和论文插图](https://codeload.github.com/ArthurLloyd/wholesale-cluster-stability/zip/refs/tags/r8-v2.0)
 
 固定三簇，用 440 家批发客户的六类年度支出检验一个问题。初次聚类中人数最少的 81 家客户，在改变初始中心、重抽客户或减少输入品类后，还会被分到一起吗？

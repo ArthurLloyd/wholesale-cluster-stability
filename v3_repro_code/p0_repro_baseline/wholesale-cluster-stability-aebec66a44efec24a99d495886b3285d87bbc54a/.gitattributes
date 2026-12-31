@@ -1,0 +1,6 @@
+# Preserve recorded script/CSV byte hashes, including line endings.
+* -text
+*.png binary
+*.zip binary
+*.npy binary
+*.vsdx binary

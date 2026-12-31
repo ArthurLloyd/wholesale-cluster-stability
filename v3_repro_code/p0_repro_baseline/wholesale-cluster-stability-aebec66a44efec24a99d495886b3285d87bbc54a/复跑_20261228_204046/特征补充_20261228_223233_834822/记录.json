@@ -1,0 +1,56 @@
+{
+  "source": "复跑_20261228_204046",
+  "inputs": {
+    "feature_check.py": "f1ac75d4353a40881cadf2fa26f4b54f8aa37fa49971a6ad55f511ac1126693d",
+    "wholesale.zip": "647e6a61683ed23f48c7b04e1e2be78835eca8758b32267603fc42a1479dbfb8",
+    "core.py": "f9f5dbafb75a5a604a03e81dfe476115d5ffb74a41596830ff7cc25b3741de3b",
+    "audit.py": "3919e70186303bb12bfb24cbd32cd5e216da91eea7e8594bf012295f40aa07ef",
+    "run.json": "ce6f54fbe8f21b4181dcd9f045af0042735611d7387841ac1300dec2314fced4",
+    "bootstrap_rows.npy": "7f85488ca00b292bf06b4121c60de0ba944fdf2afa738e575f095bc697a813a6",
+    "参考成员.csv": "656442edef827435af93d36828296c68df2d472246d84a548f5e3c12e274ece6",
+    "逐轮结果.csv": "a0b48e79e1cfe1ad977a9daff9431fa9689e57159e620359e760a692f140d3b8"
+  },
+  "models": {
+    "六项齐全": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "仅生鲜": [
+      0
+    ],
+    "仅冷冻": [
+      3
+    ],
+    "生鲜与冷冻": [
+      0,
+      3
+    ],
+    "仅牛奶": [
+      1
+    ],
+    "仅杂货": [
+      2
+    ],
+    "仅清洁纸品": [
+      4
+    ],
+    "仅熟食": [
+      5
+    ]
+  },
+  "starts": 10,
+  "B": 100,
+  "seed": 2026,
+  "description": "事后补充。全样本为第0轮，只汇总1至100轮。每次与同一六维参考群比较。",
+  "files": {
+    "全样本对照.csv": "74aa39e3d5b9a7c549c2160fccb49d5af8d63dead48d6d5503a2db63da29cfa6",
+    "全样本成员.csv": "128cdf7bff95b2d7f7d9ecf795675c86dc85bfff17b1c9c1a20846f25984d92f",
+    "各条件汇总.csv": "791dbd0949561b3ac6f1cb0208cff0684242fa4f23e0dfa615800473995f3154",
+    "生鲜三群构成.csv": "38d122fb49bc816da1658ae29fec5fe242c4890db54f52e1add3eff3b56f35b6",
+    "逐轮对照.csv": "38b1c014c1c4cc92a2323fd0ae1ddec9a64c93a79f6f69622f5fdbb6e270f0f8"
+  }
+}
