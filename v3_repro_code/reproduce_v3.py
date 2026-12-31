@@ -165,6 +165,10 @@ def main():
     run_step("v3 Publication Figures", [py, "-B", "-X", "utf8", "draw.py"], cwd=ROOT / "v3_figures", log_path=ROOT / "v3_figures" / "draw.log")
     run_step("v3 Independent Verify", [py, "-B", "-X", "utf8", "verify.py"], cwd=ROOT / "v3_figures", log_path=ROOT / "v3_figures" / "verify.log", must_contain=["V3 FIGURES PASS"])
 
+    # Decompose each seed independently. Verify the baseline and seed-specific counts.
+    from low_overlap import decompose
+    decompose(ROOT)
+
     # 8. Byte-exact deterministic SHA-256 assertions
     verify_key_outputs()
 
