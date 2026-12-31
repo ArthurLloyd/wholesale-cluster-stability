@@ -160,7 +160,7 @@ def main():
     # 6. Sync fresh outputs -> v3_figures/data & verify 12/12 input SHA-256
     sync_v3_figure_data()
 
-    # 7. v3 Geometry + All-Python Publication Figures + Independent Verification
+    # 7. v3 Geometry + Visio flowchart and Python plots + Independent Verification
     run_step("v3 Geometry", [py, "-B", "-X", "utf8", "geometry.py"], cwd=ROOT / "v3_figures", log_path=ROOT / "v3_figures" / "geometry.log")
     run_step("v3 Publication Figures", [py, "-B", "-X", "utf8", "draw.py"], cwd=ROOT / "v3_figures", log_path=ROOT / "v3_figures" / "draw.log")
     run_step("v3 Independent Verify", [py, "-B", "-X", "utf8", "verify.py"], cwd=ROOT / "v3_figures", log_path=ROOT / "v3_figures" / "verify.log", must_contain=["V3 FIGURES PASS"])

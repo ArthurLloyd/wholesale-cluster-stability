@@ -37,23 +37,15 @@ def unit(ax):
 def tag(ax,name):ax.text(-.01,1.075,name,transform=ax.transAxes,weight='bold',fontsize=9)
 ref=data('参考成员');sizes=ref.cluster.value_counts().sort_index()
 assert sizes.tolist()==[81,212,147]
-f,a=canvas(40);a.axis('off');a.set_position([0,0,1,1]);a.set_xlim(0,161.5);a.set_ylim(0,40)
-steps=[
- ('参考划分',[f'{len(ref)} 家 · 六类支出','对数变换与标准化','固定三群']),
- ('等预算对照',['固定与重抽客户','十次启动择优','另设单次启动']),
- ('稳健性复核',['10 组各 100 轮','无放回抽样','乘性支出扰动']),
- ('名单诊断',['删列与特征重建','逐户留存与流入','客户距离差探索']),
- ('逐群决策',['J 中位数 ≥ 0.80','且 P10 ≥ 0.65','未达标先核单'])]
-w=28.5
-for i,(title,lines) in enumerate(steps):
- x=1+32.75*i;col=rust if i==4 else teal
- a.add_patch(Rectangle((x,10),w,28.8,fc='#F0F5F5' if i!=4 else '#FAF1E9',ec='none'))
- a.plot([x,x+w],[38.8]*2,color=col,lw=1.25)
- a.text(x+w/2,33.7,title,ha='center',va='center',color=col,weight='bold',fontsize=8.5)
- for j,s in enumerate(lines):a.text(x+w/2,27-5.9*j,s,ha='center',va='center',fontsize=7.65)
- if i:a.annotate('',(x-.25,24),(x-4,24),arrowprops=dict(arrowstyle='-|>',color=grey,lw=.8,shrinkA=0,shrinkB=0))
-a.text(80.75,4.8,'各轮按训练样本标准化，向全体客户分配标签并按簇匹配。评价整体 ARI 与逐群 J，不外推真实复购。',ha='center',va='center',fontsize=7.8)
-finish(f,'1')
+# Static Visio diagram. Copy approved exports without rasterizing the vector masters.
+import shutil
+flow = D / 'flowchart'
+for line in (flow / 'sha256.txt').read_text(encoding='utf8').splitlines():
+ digest, name = line.split()
+ assert hashlib.sha256((flow/name).read_bytes()).hexdigest() == digest, name
+ if not name.endswith('.vsdx'):
+  shutil.copyfile(flow/name, D/name)
+
 ctrl=data('配对明细');assert len(ctrl)==100
 c=data('multiseed_cluster_summary')
 f,(ax,bx)=canvas(63,2);f.subplots_adjust(left=.09,right=.972,bottom=.24,top=.81,wspace=.34)

@@ -68,7 +68,7 @@ print('S1/S2/S3 PASS: all 15 comparison rows, fresh-only reconstruction and 18 p
 for n in ['1','2','3','4','5','s1','s2','s3','s4']:
  p=D/f'fig_{n}.pdf'
  with Image.open(p.with_suffix('.png')) as i:
-  assert abs(i.info['dpi'][0]-600)<.1 and abs(i.width/600*25.4-161.5)<.1
+  assert abs(i.info['dpi'][0]-600)<.1 and abs(i.width/600*25.4-(162 if n=="1" else 161.5))<.1
  assert len(list(ET.parse(p.with_suffix('.svg')).iter('{http://www.w3.org/2000/svg}text')))>0
  assert b'/FontFile2' in p.read_bytes()
  if shutil.which('pdffonts') and shutil.which('pdftotext'):
